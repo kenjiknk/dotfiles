@@ -22,7 +22,7 @@ on a ThinkPad; `common/` should run on any distro with i3 4.22+.
 | **Files** | [yazi](https://github.com/sxyazi/yazi) |
 | **Notes** | [tsuzuri](https://github.com/jaisuriya-11/tsuzuri) |
 | **TUIs** | btop, wiremix, bluetui, nmtui |
-| **Colours** | seven themes, switched as a whole with `Super+t`: Kanagawa Dragon, Gruvbox Dark, Nord, Ayu Dark, Solarized Osaka, GitHub Dark, OLED Minimal (pure black) |
+| **Colours** | five themes, switched as a whole with `Super+t`: Kanagawa Dragon, Gruvbox Dark, Ayu Dark, Solarized Osaka, OLED Minimal (pure black) |
 | **Fonts** | Inter (interface), JetBrains Mono Nerd Font (monospace) |
 | **GTK / icons** | adw-gtk3 recoloured to the palette, Papirus-Dark with folders in the theme's accent |
 | **Background** | the theme's `bg` colour, nothing else (a 1-pixel XPM stretched by feh) |
@@ -155,7 +155,7 @@ install            stows both layers into $HOME; --system copies system/ into /e
 Each theme is one file in `common/theme/.config/theme/themes/`: a palette by
 role (backgrounds, text, accent, error, ANSI) and the editors' own theme
 names. `Super+t` (`~/Scripts/theme-switch`) picks one in rofi; also
-`theme-switch nord`, or `theme-switch --list`.
+`theme-switch gruvbox-dark`, or `theme-switch --list`.
 
 A switch points `theme.toml` at that file and runs
 `~/Scripts/theme-render`, which rewrites the colour files for i3 and the bar,
@@ -183,7 +183,6 @@ Editor themes, installed once per machine:
 ```sh
 code --install-extension metaphore.kanagawa-vscode-color-theme   # and:
 code --install-extension jdinhlife.gruvbox
-code --install-extension arcticicestudio.nord-visual-studio-code
 code --install-extension teabyii.ayu
 code --install-extension sherloach.solarized-osaka
 code --install-extension GitHub.github-vscode-theme
@@ -211,10 +210,9 @@ code --install-extension GitHub.github-vscode-theme
 
 Palettes: [kanagawa.nvim](https://github.com/rebelot/kanagawa.nvim) (Tommaso
 Laurenzi, MIT), [gruvbox](https://github.com/morhetz/gruvbox) (Pavel Pertsev),
-[Nord](https://github.com/nordtheme/nord) (MIT),
-[ayu](https://github.com/ayu-theme/ayu-colors) (MIT),
+[ayu](https://github.com/ayu-theme/ayu-colors) (MIT) and
 [solarized-osaka.nvim](https://github.com/craftzdog/solarized-osaka.nvim)
-(Apache-2.0) and [GitHub Primer](https://github.com/primer/primitives) (MIT).
+(Apache-2.0).
 
 Originally based on
 [vyrx-dev/dotfiles](https://github.com/vyrx-dev/dotfiles); the yazi theme
