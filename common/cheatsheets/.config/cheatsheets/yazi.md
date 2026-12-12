@@ -18,7 +18,6 @@ Press `F1` or `~` inside yazi for the full list. `q` closes this sheet, `/` sear
 | `gd` | go to Downloads |
 | `g Space` | type a path and jump to it |
 | `z` | jump to a file or dir with fzf (fuzzy find) |
-| `Z` | jump to a recent dir with zoxide |
 | `gt` | go to the trash bin |
 | `gf` | follow the symlink under the cursor |
 

@@ -17,7 +17,7 @@ on a ThinkPad; `common/` should run on any distro with i3 4.22+.
 | **Lock** | i3lock on pure black (OLED) + xss-lock |
 | **Screenshot** | [Flameshot](https://flameshot.org), coloured by the theme |
 | **Terminal** | [kitty](https://sw.kovidgoyal.net/kitty) |
-| **Shell** | zsh + oh-my-zsh + powerlevel10k, fzf, zoxide |
+| **Shell** | zsh + oh-my-zsh + powerlevel10k, syntax highlighting only: no alias plugins, autosuggestions or fuzzy history |
 | **Editor** | [neovim](https://neovim.io), no config and no plugins |
 | **Files** | [yazi](https://github.com/sxyazi/yazi) |
 | **Notes** | [tsuzuri](https://github.com/jaisuriya-11/tsuzuri) |
@@ -34,14 +34,14 @@ on a ThinkPad; `common/` should run on any distro with i3 4.22+.
 ```sh
 sudo pacman -S i3-wm quickshell autotiling picom rofi clipmenu \
   i3lock xss-lock polkit-gnome xdg-desktop-portal-gtk kitty zsh \
-  zsh-autosuggestions zsh-syntax-highlighting zsh-completions neovim yazi \
-  zathura zathura-pdf-mupdf btop fzf fd ripgrep zoxide bat \
+  zsh-syntax-highlighting neovim yazi \
+  zathura zathura-pdf-mupdf btop fzf fd ripgrep bat \
   eza glow duf wiremix bluetui \
   brightnessctl playerctl flameshot xclip xorg-xrandr xorg-xinput xorg-xset \
   xorg-setxkbmap adw-gtk-theme papirus-icon-theme inter-font \
   ttf-jetbrains-mono-nerd noto-fonts noto-fonts-emoji power-profiles-daemon rtkit \
   pipewire pipewire-pulse wireplumber networkmanager bluez gnome-keyring \
-  libnotify udiskie ly pkgfile zram-generator stow git
+  libnotify udiskie ly zram-generator stow git
 yay -S xbanish tsuzuri-bin
 ```
 
@@ -61,7 +61,7 @@ git clone --depth=1 https://github.com/ohmyzsh/ohmyzsh.git ~/.oh-my-zsh
 git clone --depth=1 https://github.com/romkatv/powerlevel10k.git \
     ~/.oh-my-zsh/custom/themes/powerlevel10k
 mkdir -p ~/.oh-my-zsh/custom/plugins
-ln -sfn /usr/share/zsh/plugins/zsh-{autosuggestions,syntax-highlighting} \
+ln -sfn /usr/share/zsh/plugins/zsh-syntax-highlighting \
     ~/.oh-my-zsh/custom/plugins/
 ```
 

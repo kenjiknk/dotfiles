@@ -20,15 +20,10 @@ mkdir -p "${ZSH_COMPDUMP:h}"
 
 ZSH_THEME="powerlevel10k/powerlevel10k"
 
-# zsh-syntax-highlighting MUST be last in the list
+# No shortcut plugins (alias sets, autosuggestions, fuzzy history): commands are
+# typed in full, so they stick. zsh-syntax-highlighting MUST be last.
 plugins=(
-    git                     # git aliases and completion
-    sudo                    # ESC ESC repeats the command with sudo in front
-    extract                 # "x file.tar.gz" extracts any format
     colored-man-pages
-    archlinux               # pacman/yay aliases
-    command-not-found       # suggests the package (needs pkgfile)
-    zsh-autosuggestions
     zsh-syntax-highlighting
 )
 
@@ -47,10 +42,4 @@ setopt HIST_REDUCE_BLANKS
 
 # --- powerlevel10k -----------------------------------------------------------
 # run "p10k configure" to (re)generate; the file below stores those choices
-# fzf: Ctrl+R history, Ctrl+T files, Alt+C directories. zoxide: `z part`
-# jumps to the best-matching directory visited before, `zi` picks with fzf.
-# Guarded so the shell still starts on a machine without them.
-command -v fzf >/dev/null && source <(fzf --zsh)
-command -v zoxide >/dev/null && eval "$(zoxide init zsh)"
-
 [[ -f ~/.p10k.zsh ]] && source ~/.p10k.zsh
