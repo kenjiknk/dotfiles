@@ -50,7 +50,7 @@ DIRECTIONS = {"left": "left", "right": "right", "up": "up", "down": "down"}
 PROGRAMS = {
     "kitty": "terminal", "rofi -show drun": "launch app (rofi)",
     "kitty -e yazi": "files (yazi)", "powermenu": "power menu",
-    "screenshot": "screenshot", "touchpad": "toggle touchpad",
+    "touchpad": "toggle touchpad",
     "power-profile-menu": "power profile", "keybinds": "this keybinding list",
     "notifications": "notification history",
     "cheatsheet yazi": "yazi cheat sheet",
