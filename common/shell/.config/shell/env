@@ -17,8 +17,8 @@ case ":$PATH:" in
 esac
 export PATH
 
-export EDITOR=nano
-export VISUAL=nano
+export EDITOR=nvim
+export VISUAL=nvim
 export BROWSER=zen-browser
 
 # Makes Qt programs follow the system GTK theme —

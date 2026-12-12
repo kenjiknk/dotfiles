@@ -18,7 +18,7 @@ on a ThinkPad; `common/` should run on any distro with i3 4.22+.
 | **Screenshot** | [Flameshot](https://flameshot.org), coloured by the theme |
 | **Terminal** | [kitty](https://sw.kovidgoyal.net/kitty) |
 | **Shell** | zsh + oh-my-zsh + powerlevel10k, fzf, zoxide |
-| **Editor** | nano |
+| **Editor** | [neovim](https://neovim.io), no config and no plugins |
 | **Files** | [yazi](https://github.com/sxyazi/yazi) |
 | **Notes** | [tsuzuri](https://github.com/jaisuriya-11/tsuzuri) |
 | **TUIs** | btop, wiremix, bluetui, nmtui |
@@ -34,7 +34,7 @@ on a ThinkPad; `common/` should run on any distro with i3 4.22+.
 ```sh
 sudo pacman -S i3-wm quickshell autotiling picom rofi clipmenu \
   i3lock xss-lock polkit-gnome xdg-desktop-portal-gtk kitty zsh \
-  zsh-autosuggestions zsh-syntax-highlighting zsh-completions yazi \
+  zsh-autosuggestions zsh-syntax-highlighting zsh-completions neovim yazi \
   zathura zathura-pdf-mupdf btop fzf fd ripgrep zoxide bat \
   eza glow duf wiremix bluetui \
   brightnessctl playerctl flameshot xclip xorg-xrandr xorg-xinput xorg-xset feh \
