@@ -50,11 +50,6 @@ focus_wrapping no
 #
 # Optional programs fail quietly when missing; the session carries on.
 
-# Wallpaper: the theme's background colour (background.xpm, written by
-# theme-render, which also sets it on a theme switch). Without feh the root
-# window stays black, which an OLED panel shows as pixels switched off.
-exec_always --no-startup-id feh --no-fehbg --bg-scale ~/.config/theme/background.xpm
-
 # Repeat rate, re-applied with the layouts to keyboards plugged in later.
 exec_always --no-startup-id ~/Scripts/keyboard-watch
 

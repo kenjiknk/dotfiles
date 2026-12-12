@@ -25,7 +25,7 @@ on a ThinkPad; `common/` should run on any distro with i3 4.22+.
 | **Colours** | five themes, switched as a whole with `Super+t`: Kanagawa Dragon, Gruvbox Dark, Ayu Dark, Solarized Osaka, OLED Minimal (pure black) |
 | **Fonts** | Inter (interface), JetBrains Mono Nerd Font (monospace) |
 | **GTK / icons** | adw-gtk3 recoloured to the palette, Papirus-Dark with folders in the theme's accent |
-| **Background** | the theme's `bg` colour, nothing else (a 1-pixel XPM stretched by feh) |
+| **Background** | none: the root window stays black |
 
 ## Install
 
@@ -37,7 +37,7 @@ sudo pacman -S i3-wm quickshell autotiling picom rofi clipmenu \
   zsh-autosuggestions zsh-syntax-highlighting zsh-completions neovim yazi \
   zathura zathura-pdf-mupdf btop fzf fd ripgrep zoxide bat \
   eza glow duf wiremix bluetui \
-  brightnessctl playerctl flameshot xclip xorg-xrandr xorg-xinput xorg-xset feh \
+  brightnessctl playerctl flameshot xclip xorg-xrandr xorg-xinput xorg-xset \
   xorg-setxkbmap adw-gtk-theme papirus-icon-theme inter-font \
   ttf-jetbrains-mono-nerd noto-fonts noto-fonts-emoji power-profiles-daemon rtkit \
   pipewire pipewire-pulse wireplumber networkmanager bluez gnome-keyring \

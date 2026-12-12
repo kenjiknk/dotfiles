@@ -25,13 +25,6 @@ palette = "themes/solarized-osaka.toml"   # rewritten by theme-switch
 
 # Outputs: paths through the deployed symlinks, so they land in the repo.
 
-# The wallpaper is just the theme's `bg`: a 1-pixel XPM that feh stretches over
-# the screen. First, so the hook starts early.
-[[target]]
-template = "background.xpm"
-output   = "~/.config/theme/background.xpm"
-hook     = "feh --no-fehbg --bg-scale ~/.config/theme/background.xpm"
-
 [[target]]
 template = "i3-colors"
 output   = "~/.config/i3/colors"
