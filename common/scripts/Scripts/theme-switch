@@ -19,7 +19,6 @@ theme.toml lists, and a [meta] with the editors' own themes. Switching:
 
 GTK/Qt apps, yazi, zathura and Zen pick the new colours up when reopened.
 """
-import glob
 import json
 import os
 import re
@@ -112,16 +111,6 @@ def set_vscode_colors(meta_colors: dict, palette: dict) -> None:
         VSCODE_SETTINGS.write_text(new)
 
 
-def reload_neovims() -> None:
-    runtime = os.environ.get("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}")
-    for sock in glob.glob(f"{runtime}/nvim.*.0"):
-        try:
-            subprocess.run(["nvim", "--server", sock, "--remote-expr", 'execute("ThemeReload")'],
-                           capture_output=True, timeout=5)
-        except (FileNotFoundError, subprocess.TimeoutExpired):
-            pass
-
-
 def switch(name: str, all_themes: dict) -> None:
     text = THEME_TOML.read_text()
     if not PALETTE_LINE.search(text):
@@ -138,7 +127,6 @@ def switch(name: str, all_themes: dict) -> None:
     warning = set_vscode(all_themes[name])
     full = tomllib.loads((THEMES / f"{name}.toml").read_text())
     set_vscode_colors(full.get("vscode_colors", {}), full.get("palette", {}))
-    reload_neovims()
     label = all_themes[name].get("label", name)
     msg = f"{label}\nReopen GTK/Qt apps, yazi, zathura and Zen to update them."
     if warning:

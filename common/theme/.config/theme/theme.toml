@@ -67,10 +67,6 @@ template = "yazi-theme.toml"
 output   = "~/.config/yazi/theme.toml"
 
 [[target]]
-template = "nvim-theme.lua"
-output   = "~/.config/nvim/lua/theme.lua"
-
-[[target]]
 template = "tsuzuri-theme"
 output   = "~/.config/theme/tsuzuri"   # read by the $mod+Shift+n binding
 
@@ -87,18 +83,6 @@ hook     = "~/Scripts/icon-accent; ~/Scripts/gsettings-sync"
 [[target]]
 template = "btop.theme"
 output   = "~/.config/btop/themes/desktop.theme"
-
-[[target]]
-template = "spotify-player-theme.toml"
-output   = "~/.config/spotify-player/theme.toml"
-
-[[target]]
-template = "lazygit.yml"
-output   = "~/.config/lazygit/config.yml"
-
-[[target]]
-template = "lazydocker.yml"
-output   = "~/.config/lazydocker/config.yml"
 
 [[target]]
 template = "glow.json"
