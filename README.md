@@ -135,16 +135,16 @@ install            stows both layers into $HOME; --system copies system/ into /e
 ## Colours
 
 Each theme is one file in `common/theme/.config/theme/themes/`: a palette by
-role (backgrounds, text, accent, error, ANSI) and the editors' own theme
-names. `Super+t` (`~/Scripts/theme-switch`) picks one in rofi; also
-`theme-switch gruvbox-dark`, or `theme-switch --list`.
+role (backgrounds, text, accent, error, ANSI) and its name. `Super+t`
+(`~/Scripts/theme-switch`) picks one in rofi; also `theme-switch gruvbox-dark`,
+or `theme-switch --list`.
 
 A switch points `theme.toml` at that file and runs
 `~/Scripts/theme-render`, which rewrites the colour files for i3 and the bar,
 rofi, dunst, kitty, GTK/Qt, zathura, yazi, Zen, Tsuzuri, btop, glow (through an alias, `glow -s`) and fzf
 (`FZF_DEFAULT_OPTS_FILE`), recolours Papirus' folders to the accent
 (`~/Scripts/icon-accent`, a user icon theme `Papirus-Dark-Accent` that needs no
-root), and reloads i3, dunst and kitty. It also sets VS Code's theme. GTK/Qt apps, yazi, zathura, Zen and the
+root), and reloads i3, dunst and kitty. GTK/Qt apps, yazi, zathura, Zen and the
 TUIs change when reopened.
 
 Terminal programs without their own colour file follow the theme through
@@ -159,16 +159,6 @@ To change the current one, edit its
 file and run `~/Scripts/theme-render ~/.config/theme/theme.toml`. The
 generated files are tracked, so a fresh clone needs no render step, and it
 starts on the theme last picked. Needs Python 3.11+.
-
-Editor themes, installed once per machine:
-
-```sh
-code --install-extension metaphore.kanagawa-vscode-color-theme   # and:
-code --install-extension jdinhlife.gruvbox
-code --install-extension teabyii.ayu
-code --install-extension sherloach.solarized-osaka
-code --install-extension GitHub.github-vscode-theme
-```
 
 ## Notes
 

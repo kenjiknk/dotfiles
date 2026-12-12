@@ -5,11 +5,6 @@
 name = "kanagawa-dragon"
 label = "Kanagawa Dragon"
 gnome_accent = "slate"   # nearest of GNOME's named accents, for libadwaita apps
-nvim_plugin = "https://github.com/rebelot/kanagawa.nvim"
-nvim_colorscheme = "kanagawa-dragon"
-nvim_setup = ''
-vscode_extension = "metaphore.kanagawa-vscode-color-theme"
-vscode_theme = "Kanagawa Dragon"
 tsuzuri = "kanagawa-dragon"
 
 [palette]
