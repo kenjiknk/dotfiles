@@ -41,7 +41,7 @@ sudo pacman -S i3-wm i3blocks autotiling picom rofi clipmenu dunst \
   xorg-setxkbmap adw-gtk-theme papirus-icon-theme inter-font \
   ttf-jetbrains-mono-nerd noto-fonts noto-fonts-emoji power-profiles-daemon rtkit \
   pipewire pipewire-pulse wireplumber networkmanager bluez gnome-keyring \
-  libnotify udiskie ly zram-generator stow git
+  libnotify ly zram-generator stow git
 yay -S xbanish tsuzuri-bin
 ```
 

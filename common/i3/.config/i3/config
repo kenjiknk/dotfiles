@@ -78,10 +78,6 @@ exec --no-startup-id picom
 # an agent running they fail without a word.
 exec --no-startup-id /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
 
-# Automount USB drives under /run/media/$USER (yazi does not mount anything
-# by itself). No tray icon; it sends a notification instead.
-exec --no-startup-id udiskie --automount --notify --no-tray
-
 # Clipboard history for $mod+c. Only the clipboard (Ctrl+C), not every mouse
 # selection. Kept under $XDG_RUNTIME_DIR, so it is gone after a reboot.
 # clipmenud-watch stops it when X goes away (it would otherwise spin and flood
