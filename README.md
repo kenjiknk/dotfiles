@@ -3,7 +3,7 @@
 i3 on X11, one colour theme everywhere (five to pick from), terminal apps over GUI ones. Arch Linux
 on a ThinkPad; `common/` should run on any distro with i3 4.22+.
 
-![screenshot](assets/screenshot.png)
+![nvim, yazi and a shell, in Kanagawa Dragon](assets/desktop.png)
 
 ## Setup
 
@@ -81,8 +81,11 @@ systemctl --user enable --now gcr-ssh-agent.socket
 
 ## Keybindings
 
-`Super+Shift+p` lists every binding, read live from the i3 config. The main
-ones:
+`Super+Shift+p` lists every binding, read live from the i3 config:
+
+![the keybinding list in rofi](assets/keybinds.png)
+
+The main ones:
 
 | Key | Action |
 |---|---|
@@ -122,7 +125,7 @@ common/            any machine
   cheatsheets/     ~/.config/cheatsheets: the yazi sheet (Markdown)
   scripts/         ~/Scripts: lock, powermenu, volume, brightness, keybinds, ...
 hosts/thinkpad/    this laptop only: keyboard layout, touchpad, TrackPoint, dock
-assets/            the screenshot above
+assets/            the screenshots in this README
 system/common/     /etc files for any machine (zram)
 system/thinkpad/   /etc files for this laptop (Xorg: TearFree, DisplayLink)
 install            stows both layers into $HOME; --system copies system/ into /etc
@@ -138,6 +141,8 @@ Each theme is one file in `common/theme/.config/theme/themes/`: a palette by
 role (backgrounds, text, accent, error, ANSI) and its name. `Super+t`
 (`~/Scripts/theme-switch`) picks one in rofi; also `theme-switch gruvbox-dark`,
 or `theme-switch --list`.
+
+![the theme picker](assets/themes.png)
 
 A switch points `theme.toml` at that file and runs
 `~/Scripts/theme-render`, which rewrites the colour files for i3 and the bar,
