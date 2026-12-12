@@ -1,49 +1,45 @@
+# powerlevel10k instant prompt — MUST stay at the top of the file.
+# Put nothing above this that writes to the screen or asks for input.
+if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+fi
+
 #
-# ~/.zshrc  —  plain zsh, no framework
+# ~/.zshrc  —  oh-my-zsh
 #
+
 # PATH, EDITOR, VISUAL and BROWSER live in ~/.config/shell/env, read at login —
 # not here: this file is read by interactive shells only, so nothing exported
 # in it reaches the programs i3 starts.
-#
-# No shortcut layers (alias sets, autosuggestions, fuzzy history): commands
-# are typed in full, so they stick.
+
+export ZSH="$HOME/.oh-my-zsh"
+
+# completion dump in the cache, not as ~/.zcompdump-* (omz reads this name)
+ZSH_COMPDUMP="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompdump-${HOST}-${ZSH_VERSION}"
+mkdir -p "${ZSH_COMPDUMP:h}"
+
+ZSH_THEME="powerlevel10k/powerlevel10k"
+
+# No shortcut plugins (alias sets, autosuggestions, fuzzy history): commands are
+# typed in full, so they stick. zsh-syntax-highlighting MUST be last.
+plugins=(
+    colored-man-pages
+    zsh-syntax-highlighting
+)
+
+source $ZSH/oh-my-zsh.sh
 
 # --- history -----------------------------------------------------------------
-HISTFILE=~/.zsh_history
-HISTSIZE=50000
+# omz already sets HISTFILE, share_history, hist_ignore_dups/space and
+# extended_history; this only raises what is kept on disk
 SAVEHIST=50000
-setopt EXTENDED_HISTORY      # timestamps, the format the file already uses
-setopt SHARE_HISTORY         # every open shell sees the others' commands
-setopt HIST_IGNORE_DUPS      # no run of the same command
-setopt HIST_IGNORE_SPACE     # a leading space keeps a command out
 setopt HIST_REDUCE_BLANKS
 
-# --- completion --------------------------------------------------------------
-# zsh's own Tab completion; the dump goes to the cache, not to ~/.zcompdump.
-autoload -Uz compinit
-mkdir -p "${XDG_CACHE_HOME:-$HOME/.cache}/zsh"
-compinit -d "${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompdump-$ZSH_VERSION"
-
-# --- keys --------------------------------------------------------------------
-# Emacs bindings (Ctrl+A, Ctrl+E, Ctrl+R...), plus Home, End and Delete, which
-# zsh does not map by itself.
-bindkey -e
-bindkey '^[[H' beginning-of-line '^[[F' end-of-line '^[[3~' delete-char
-
-# --- prompt ------------------------------------------------------------------
-# Directory, git branch, and the prompt sign in red after a failed command.
-# Colours are the terminal's ANSI ones, so they follow the desktop theme.
-autoload -Uz vcs_info
-zstyle ':vcs_info:git:*' formats ' %F{magenta}%b%f'
-precmd() { vcs_info }
-setopt PROMPT_SUBST
-PROMPT='%F{blue}%~%f${vcs_info_msg_0_} %(?.%F{green}.%F{red})%#%f '
-
 # --- aliases -----------------------------------------------------------------
-# Shared with bash; see ~/.config/shell/aliases.
+# Shared with bash; see ~/.config/shell/aliases. Sourced AFTER oh-my-zsh on
+# purpose: it defines an `alias ls` of its own, and the last one wins.
 [ -r "$HOME/.config/shell/aliases" ] && . "$HOME/.config/shell/aliases"
 
-# --- syntax highlighting -----------------------------------------------------
-# Must be the last thing sourced.
-[ -r /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ] &&
-    . /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+# --- powerlevel10k -----------------------------------------------------------
+# run "p10k configure" to (re)generate; the file below stores those choices
+[[ -f ~/.p10k.zsh ]] && source ~/.p10k.zsh

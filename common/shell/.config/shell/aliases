@@ -1,6 +1,7 @@
 # Interactive aliases, shared by zsh (~/.zshrc) and bash (~/.bashrc).
 #
-# Keep it POSIX sh — both shells source it.
+# Sourced *after* oh-my-zsh in .zshrc: omz defines its own `ls`, and whichever
+# runs last wins. Keep it POSIX sh — both shells source it.
 
 alias grep='grep --color=auto'
 

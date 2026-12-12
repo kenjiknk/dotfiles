@@ -17,7 +17,7 @@ everywhere. Arch Linux on a ThinkPad.
 - **Launcher:** [rofi](https://github.com/davatorium/rofi) + clipmenu
 - **Notifications:** [dunst](https://dunst-project.org)
 - **Terminal:** [kitty](https://sw.kovidgoyal.net/kitty)
-- **Shell:** plain zsh
+- **Shell:** zsh + [oh-my-zsh](https://ohmyz.sh) + [powerlevel10k](https://github.com/romkatv/powerlevel10k)
 - **Editor:** [neovim](https://neovim.io), no config
 - **Files:** [yazi](https://github.com/sxyazi/yazi)
 - **Notes:** [tsuzuri](https://github.com/jaisuriya-11/tsuzuri)
@@ -36,6 +36,11 @@ sudo pacman -S i3-wm i3blocks autotiling picom rofi clipmenu dunst i3lock \
   power-profiles-daemon rtkit pipewire pipewire-pulse wireplumber \
   networkmanager bluez gnome-keyring libnotify ly zram-generator stow git
 yay -S xbanish tsuzuri-bin
+
+git clone --depth=1 https://github.com/ohmyzsh/ohmyzsh.git ~/.oh-my-zsh
+git clone --depth=1 https://github.com/romkatv/powerlevel10k.git \
+  ~/.oh-my-zsh/custom/themes/powerlevel10k
+ln -sfn /usr/share/zsh/plugins/zsh-syntax-highlighting ~/.oh-my-zsh/custom/plugins/
 
 git clone https://github.com/kenjiknk/dotfiles ~/dotfiles
 ~/dotfiles/install            # stow common/ and hosts/$(uname -n)/ into $HOME
