@@ -25,6 +25,3 @@ id_*
 __pycache__/
 *.pyc
 
-# third-party clones, cloned by hand at install time (see the README)
-.oh-my-zsh/
-powerlevel10k/

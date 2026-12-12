@@ -17,7 +17,7 @@ on a ThinkPad; `common/` should run on any distro with i3 4.22+.
 | **Lock** | i3lock on pure black (OLED) + xss-lock |
 | **Screenshot** | [Flameshot](https://flameshot.org), coloured by the theme |
 | **Terminal** | [kitty](https://sw.kovidgoyal.net/kitty) |
-| **Shell** | zsh + oh-my-zsh + powerlevel10k, syntax highlighting only: no alias plugins, autosuggestions or fuzzy history |
+| **Shell** | plain zsh (no framework), a built-in prompt and syntax highlighting: no alias plugins, autosuggestions or fuzzy history |
 | **Editor** | [neovim](https://neovim.io), no config and no plugins |
 | **Files** | [yazi](https://github.com/sxyazi/yazi) |
 | **Notes** | [tsuzuri](https://github.com/jaisuriya-11/tsuzuri) |
@@ -53,19 +53,7 @@ sudo pacman -S xf86-video-amdgpu
 yay -S displaylink
 ```
 
-**2. oh-my-zsh**, cloned rather than installed (its installer overwrites
-`~/.zshrc`), with the zsh plugins linked from pacman:
-
-```sh
-git clone --depth=1 https://github.com/ohmyzsh/ohmyzsh.git ~/.oh-my-zsh
-git clone --depth=1 https://github.com/romkatv/powerlevel10k.git \
-    ~/.oh-my-zsh/custom/themes/powerlevel10k
-mkdir -p ~/.oh-my-zsh/custom/plugins
-ln -sfn /usr/share/zsh/plugins/zsh-syntax-highlighting \
-    ~/.oh-my-zsh/custom/plugins/
-```
-
-**3. Deploy** with GNU Stow:
+**2. Deploy** with GNU Stow:
 
 ```sh
 git clone https://github.com/kenjiknk/dotfiles ~/dotfiles
@@ -81,14 +69,14 @@ change without touching anything, `./install -D` removes every link.
 Enable the display manager (`sudo systemctl enable ly@tty2.service`), log out
 and pick **i3**.
 
-**4. Once per machine**, the SSH agent (gcr, part of gnome-keyring), which
+**3. Once per machine**, the SSH agent (gcr, part of gnome-keyring), which
 `~/.config/shell/env` points `SSH_AUTH_SOCK` at:
 
 ```sh
 systemctl --user enable --now gcr-ssh-agent.socket
 ```
 
-**5. Optional, once per machine:** `~/Scripts/zen-chrome` themes Zen Browser;
+**4. Optional, once per machine:** `~/Scripts/zen-chrome` themes Zen Browser;
 `flatpak install flathub org.gtk.Gtk3theme.adw-gtk3-dark` themes Flatpak apps.
 
 ## Keybindings
@@ -187,7 +175,7 @@ code --install-extension GitHub.github-vscode-theme
   packages, and stowing either one as a package spreads `~/i3`, `~/zsh`, ...
   across `$HOME`. It also passes `--no-folding`, which both layers need since
   they write into the same `~/Scripts`.
-- Programs that save by renaming over a file (e.g. `p10k configure`,
+- Programs that save by renaming over a file (e.g.
   `flatpak override --user`) replace the stow symlink; run `./install` again
   afterwards.
 - The lock pauses notifications and media while the screen is locked.
