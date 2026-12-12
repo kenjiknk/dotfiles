@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# notifications — every notification received, newest first, with the date
+# and time it arrived, in rofi ($mod+n; type to filter, Esc closes). Reads the
+# log ~/Scripts/notification-log writes for each one dunst shows.
+
+set -euo pipefail
+
+log=${XDG_STATE_HOME:-$HOME/.local/state}/notifications.log
+
+if [[ ! -s $log ]]; then
+    notify-send -a notifications "No notifications yet"
+    exit 0
+fi
+
+# e.g. "2026-12-12 00:07  discord  Kenji: hello"
+tac "$log" | while IFS=$'\t' read -r epoch app summary body; do
+    line="$(date -d "@$epoch" '+%Y-%m-%d %H:%M')  ${app:-?}  $summary"
+    [[ -n $body ]] && line+="  —  $body"
+    printf '%s\n' "$line"
+done | rofi -dmenu -i -no-custom -p notifications >/dev/null || true

@@ -206,6 +206,8 @@ bindsym $mod+c exec --no-startup-id CM_LAUNCHER=rofi clipmenu -p clip
 # Notes: Tsuzuri (terminal notebook, plain Markdown) on the notes vault, in
 # the desktop theme's colours (~/.config/theme/tsuzuri, set by theme-switch).
 bindsym $mod+Shift+n exec --no-startup-id sh -c 'kitty -e tsuzuri -theme "$(cat ~/.config/theme/tsuzuri)" -dir ~/Documents/obsidian-vault'
+# Every notification received, newest first, with the time it arrived.
+bindsym $mod+n exec --no-startup-id ~/Scripts/notifications
 # Every keybinding, read from this file, in a searchable list.
 bindsym $mod+Shift+p exec --no-startup-id ~/Scripts/keybinds
 # Cheat sheet for yazi (~/.config/cheatsheets), in a floating window; the

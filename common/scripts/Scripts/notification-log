@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# notification-log — run by dunst for every notification (rule [log] in
+# dunstrc), so each one is kept with the time it arrived. dunst's own history
+# holds only the last few and has no wall-clock time. ~/Scripts/notifications
+# ($mod+n) lists the file.
+#
+# One line per notification, tab-separated: epoch, app, summary, body. The
+# OSD (volume, brightness, keyboard layout) is left out. Kept to the last
+# 1000 lines.
+
+set -euo pipefail
+
+[[ ${DUNST_APP_NAME:-} == osd ]] && exit 0
+
+log=${XDG_STATE_HOME:-$HOME/.local/state}/notifications.log
+mkdir -p "${log%/*}"
+
+# One line each: tabs and newlines become spaces, Pango markup goes.
+clean() { printf '%s' "$1" | tr '\t\n' '  ' | sed -E 's/<[^>]*>//g; s/ +/ /g; s/^ //; s/ $//'; }
+
+printf '%s\t%s\t%s\t%s\n' "$(date +%s)" "$(clean "${DUNST_APP_NAME:-}")" \
+    "$(clean "${DUNST_SUMMARY:-}")" "$(clean "${DUNST_BODY:-}")" >> "$log"
+
+if (( $(wc -l < "$log") > 1000 )); then
+    tail -n 1000 "$log" > "$log.tmp" && mv "$log.tmp" "$log"
+fi

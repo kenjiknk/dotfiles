@@ -78,3 +78,10 @@
     max_icon_size = 16
     timeout = 1500ms
     history_ignore = yes
+
+# Every notification also goes to a log with the time it arrived
+# (~/Scripts/notification-log), listed by ~/Scripts/notifications ($mod+n).
+# "*" matches any summary, so the rule applies to all of them.
+[log]
+    summary = "*"
+    script = ~/Scripts/notification-log

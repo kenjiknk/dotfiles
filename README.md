@@ -96,6 +96,7 @@ ones:
 | `Super+r` | resize mode |
 | `Super+Shift+f` | files (yazi) |
 | `Super+Shift+n` | notes (tsuzuri) |
+| `Super+n` | every notification, newest first, with the time it arrived |
 | `Super+c` | clipboard history |
 | `Super+Shift+s` / `Print` | screenshot (Flameshot: drag, annotate, `Enter` copies, `Ctrl+s` saves) |
 | `Super+Shift+e` | power menu (lock, suspend, logout, reboot, shutdown) |
