@@ -36,7 +36,7 @@ sudo pacman -S i3-wm i3blocks autotiling picom rofi clipmenu dunst \
   i3lock xss-lock polkit-gnome xdg-desktop-portal-gtk kitty zsh \
   zsh-syntax-highlighting neovim yazi \
   zathura zathura-pdf-mupdf btop fzf fd ripgrep bat \
-  eza glow duf wiremix bluetui \
+  eza glow wiremix bluetui \
   brightnessctl playerctl flameshot xclip xorg-xrandr xorg-xinput xorg-xset \
   xorg-setxkbmap adw-gtk-theme papirus-icon-theme inter-font \
   ttf-jetbrains-mono-nerd noto-fonts noto-fonts-emoji power-profiles-daemon rtkit \

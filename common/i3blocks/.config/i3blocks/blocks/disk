@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Root filesystem usage. Click: duf (or df).
+# Root filesystem usage. Click: df.
 
 if [[ ${BLOCK_BUTTON:-} == 1 ]]; then
     setsid -f kitty -e bash -c '
-        if command -v duf >/dev/null; then duf; else df -h; fi
+        df -h
         echo; read -n1 -s -r -p "Press any key to close..."' >/dev/null 2>&1
 fi
 
