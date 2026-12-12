@@ -11,7 +11,7 @@ on a ThinkPad; `common/` should run on any distro with i3 4.22+.
 |---|---|
 | **WM** | [i3](https://i3wm.org) + [autotiling](https://github.com/nwg-piotr/autotiling) |
 | **Bar** | [Quickshell](https://quickshell.org) (QML): one bar per screen with popups, plus the volume/brightness/keyboard-layout OSD |
-| **Compositor** | [picom](https://github.com/yshui/picom) — dim, 4 px corners, short animations, no blur |
+| **Compositor** | [picom](https://github.com/yshui/picom) — dim, 4 px corners; no animations, fading or blur |
 | **Launcher** | [rofi](https://github.com/davatorium/rofi) + clipmenu |
 | **Notifications** | Quickshell: toasts below the bar, history behind the bell |
 | **Lock** | i3lock on pure black (OLED) + xss-lock |
