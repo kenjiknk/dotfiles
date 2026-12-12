@@ -16,9 +16,7 @@
     height = 100
     notification_limit = 0
 
-    # Same 4 px radius as rofi and (through picom) the windows.
     frame_width = 0
-    corner_radius = 4
     padding = 8
     horizontal_padding = 12
     gap_size = 8
@@ -52,7 +50,6 @@
     # A 1 px frame in frame_color (surface2) shows the empty part of the
     # track; without it 30% reads as a short bar instead of a third-full one.
     progress_bar_frame_width = 1
-    progress_bar_corner_radius = 4
 
     mouse_left_click = close_current
     mouse_middle_click = do_action, close_current

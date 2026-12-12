@@ -32,12 +32,11 @@ configuration {
 }
 
 /* Same geometry as the windows: 2 px border in the accent (rofi has focus
- * while open), 4 px corners, spacing on a 4 px scale. */
+ * while open), square corners, spacing on a 4 px scale. */
 window {
     width: 40em;
     border: 2px;
     border-color: @accent;
-    border-radius: 4px;
     padding: 8px 12px;
 }
 
@@ -67,7 +66,6 @@ listview {
 
 element {
     padding: 4px 8px;
-    border-radius: 4px;
 }
 
 element selected.normal {
