@@ -1,13 +1,12 @@
 #!/usr/bin/env bash
-# cheatsheet — toggle a floating cheat sheet: `cheatsheet yazi` ($mod+y),
-# `cheatsheet nvim` ($mod+v).
+# cheatsheet — toggle a floating cheat sheet: `cheatsheet yazi` ($mod+y).
 #
 # The sheets are Markdown in ~/.config/cheatsheets/<name>.md, rendered by glow
 # in the desktop theme's colours and paged with less (`/` searches, `q` closes).
 # Pressing the key again while the sheet is open closes it.
 set -euo pipefail
 
-name=${1:?usage: cheatsheet <yazi|nvim>}
+name=${1:?usage: cheatsheet <yazi>}
 file="${XDG_CONFIG_HOME:-$HOME/.config}/cheatsheets/$name.md"
 class="cheatsheet-$name"
 
