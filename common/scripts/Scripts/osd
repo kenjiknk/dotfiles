@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# osd <name> <percent> [text] — a short on-screen indicator, drawn by
-# Quickshell below the bar (`qs ipc call osd flash`), which picks its own glyph
-# from <name>: volume, mic, brightness or keyboard. [text] defaults to
-# "<percent>%"; a negative <percent> shows [text] alone, without the bar. Used
-# by ~/Scripts/volume, ~/Scripts/brightness and ~/Scripts/kbd-layout. Quiet
-# when Quickshell is not running.
+# osd <name> <percent> [text] — a short on-screen indicator for volume, mic,
+# brightness and the keyboard layout: a dunst notification that replaces the
+# previous one of the same name (rule [osd] in dunstrc: short timeout, kept out
+# of the history). [text] defaults to "<percent>%"; a negative <percent> shows
+# [text] alone, without the progress bar. Used by ~/Scripts/volume,
+# ~/Scripts/brightness and ~/Scripts/kbd-layout. Quiet without notify-send.
 
 set -euo pipefail
 
@@ -12,5 +12,9 @@ name=$1
 value=$2
 text=${3:-"$value%"}
 
-command -v qs >/dev/null || exit 0
-qs ipc call osd flash "$name" "$value" "$text" >/dev/null 2>&1 || true
+command -v notify-send >/dev/null || exit 0
+
+hints=(-h "string:x-dunst-stack-tag:osd-$name")
+(( value >= 0 )) && hints+=(-h "int:value:$value")
+
+notify-send -a osd -u low "${hints[@]}" "$text"

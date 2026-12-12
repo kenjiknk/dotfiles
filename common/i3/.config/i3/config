@@ -27,7 +27,7 @@ exec_always --no-startup-id sh -c '~/Scripts/icon-accent; ~/Scripts/gsettings-sy
 default_border pixel 2
 default_floating_border pixel 2
 
-# Window colours, generated from ~/.config/theme/theme.toml.
+# Window colours and the bar, generated from ~/.config/theme/theme.toml.
 include ~/.config/i3/colors
 
 # 4 px scale: 8 between windows. Corners (4 px) come from picom.
@@ -52,6 +52,12 @@ focus_wrapping no
 
 # Repeat rate, re-applied with the layouts to keyboards plugged in later.
 exec_always --no-startup-id ~/Scripts/keyboard-watch
+
+# The bar's power-profile block follows every profile change at once, not
+# only the menu's (Fn+L/M/H, the charger, powerprofilesctl).
+exec_always --no-startup-id flock -n "$XDG_RUNTIME_DIR/power-profile-watch.lock" ~/Scripts/power-profile-watch
+
+exec --no-startup-id dunst
 
 # At 300 s idle ~/Scripts/lock locks (i3lock on black); at 600 s DPMS turns the
 # screens off. xss-lock also locks before suspend and on `loginctl lock-session`.
@@ -210,12 +216,8 @@ for_window [class="^cheatsheet-"] floating enable, resize set 62 ppt 88 ppt, mov
 bindsym $mod+t exec --no-startup-id ~/Scripts/theme-switch
 
 ### Bar
-
-# Quickshell (~/.config/quickshell): one bar per screen with its popups, and
-# the volume/brightness OSD, and the notification daemon. exec_always restarts
-# it along with i3, as i3bar was. `qs kill` returns before the old instance has
-# exited (~150 ms), so wait for it (up to 2 s) before starting the new one.
-exec_always --no-startup-id sh -c 'qs kill >/dev/null 2>&1; for i in $(seq 20); do qs list 2>/dev/null | grep -q "^Instance" || break; sleep 0.1; done; exec qs -d'
+#
+# Defined in ~/.config/i3/colors (included above), next to its colours.
 
 # From hosts/<hostname>/i3/; a missing file is fine.
 include ~/.config/i3/local

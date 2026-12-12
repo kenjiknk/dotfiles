@@ -10,10 +10,10 @@ on a ThinkPad; `common/` should run on any distro with i3 4.22+.
 | | |
 |---|---|
 | **WM** | [i3](https://i3wm.org) + [autotiling](https://github.com/nwg-piotr/autotiling) |
-| **Bar** | [Quickshell](https://quickshell.org) (QML): one bar per screen with popups, plus the volume/brightness/keyboard-layout OSD |
+| **Bar** | i3bar + [i3blocks](https://github.com/vivien/i3blocks) |
 | **Compositor** | [picom](https://github.com/yshui/picom) — dim, 4 px corners; no animations, fading or blur |
 | **Launcher** | [rofi](https://github.com/davatorium/rofi) + clipmenu |
-| **Notifications** | Quickshell: toasts below the bar, history behind the bell |
+| **Notifications** | [dunst](https://dunst-project.org) (also the volume/brightness/keyboard-layout OSD) |
 | **Lock** | i3lock on pure black (OLED) + xss-lock |
 | **Screenshot** | [Flameshot](https://flameshot.org), coloured by the theme |
 | **Terminal** | [kitty](https://sw.kovidgoyal.net/kitty) |
@@ -32,7 +32,7 @@ on a ThinkPad; `common/` should run on any distro with i3 4.22+.
 **1. Packages** (Arch):
 
 ```sh
-sudo pacman -S i3-wm quickshell autotiling picom rofi clipmenu \
+sudo pacman -S i3-wm i3blocks autotiling picom rofi clipmenu dunst \
   i3lock xss-lock polkit-gnome xdg-desktop-portal-gtk kitty zsh \
   zsh-syntax-highlighting neovim yazi \
   zathura zathura-pdf-mupdf btop fzf fd ripgrep bat \
@@ -116,15 +116,8 @@ ones:
 | `Super+Shift+i` | next keyboard layout (br / us intl), shown on screen |
 | `Super+y` | yazi cheat sheet (same key closes) |
 
-The bar keeps to icons and shows numbers only where they matter: volume,
-battery, and system readings (CPU, memory, temperature, disk) only once one is
-out of range. Widgets open a popup on click with the details (calendar,
-player, system, Wi-Fi and Bluetooth lists, mixer, battery and power profile,
-notification history, background apps in the tray drawer);
-scroll changes workspace, volume or track. Right-click on the bell toggles do
-not disturb. Middle-click opens the TUI:
-network → nmtui, bluetooth → bluetui, volume → wiremix, system → btop. The bar
-also answers `qs ipc call ...` (`qs ipc show` lists the targets).
+Clicking a bar block opens its TUI: network → nmtui, bt → bluetui, volume →
+wiremix, cpu/mem → btop.
 
 ## Structure
 
@@ -133,7 +126,7 @@ mirrors `$HOME`; `common/` and `hosts/<hostname>/` themselves are not packages.
 
 ```
 common/            any machine
-  i3/ quickshell/ picom/ rofi/ kitty/ yazi/ zathura/
+  i3/ i3blocks/ picom/ dunst/ rofi/ kitty/ yazi/ zathura/
   gtk/ fontconfig/ flatpak/ xdg/
   theme/           the themes (palettes) and the templates every colour file comes from
   shell/ zsh/ bash/
@@ -159,10 +152,10 @@ names. `Super+t` (`~/Scripts/theme-switch`) picks one in rofi; also
 
 A switch points `theme.toml` at that file and runs
 `~/Scripts/theme-render`, which rewrites the colour files for i3 and the bar,
-rofi, kitty, GTK/Qt, zathura, yazi, Zen, Tsuzuri, btop, glow (through an alias, `glow -s`) and fzf
+rofi, dunst, kitty, GTK/Qt, zathura, yazi, Zen, Tsuzuri, btop, glow (through an alias, `glow -s`) and fzf
 (`FZF_DEFAULT_OPTS_FILE`), recolours Papirus' folders to the accent
 (`~/Scripts/icon-accent`, a user icon theme `Papirus-Dark-Accent` that needs no
-root), and reloads i3 and kitty (Quickshell reloads by itself). It also sets VS Code's theme. GTK/Qt apps, yazi, zathura, Zen and the
+root), and reloads i3, dunst and kitty. It also sets VS Code's theme. GTK/Qt apps, yazi, zathura, Zen and the
 TUIs change when reopened.
 
 Terminal programs without their own colour file follow the theme through
