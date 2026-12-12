@@ -1,199 +1,84 @@
 # dotfiles
 
-i3 on X11, one colour theme everywhere (five to pick from), terminal apps over GUI ones. Arch Linux
-on a ThinkPad; `common/` should run on any distro with i3 4.22+.
+i3 on X11, keyboard-driven, terminal apps over GUI ones, one colour theme
+everywhere. Arch Linux on a ThinkPad.
 
 ![nvim, yazi and a shell, in Kanagawa Dragon](assets/desktop.png)
 
+| Theme picker (`Super+t`) | Every keybinding (`Super+Shift+p`) |
+|---|---|
+| ![the theme picker](assets/themes.png) | ![the keybinding list](assets/keybinds.png) |
+
 ## Setup
 
-| | |
-|---|---|
-| **WM** | [i3](https://i3wm.org) + [autotiling](https://github.com/nwg-piotr/autotiling) |
-| **Bar** | i3bar + [i3blocks](https://github.com/vivien/i3blocks) |
-| **Compositor** | [picom](https://github.com/yshui/picom) — dims unfocused windows; no animations, rounded corners, fading or blur |
-| **Launcher** | [rofi](https://github.com/davatorium/rofi) + clipmenu |
-| **Notifications** | [dunst](https://dunst-project.org) (also the volume/brightness/keyboard-layout OSD) |
-| **Lock** | i3lock on pure black (OLED) + xss-lock |
-| **Screenshot** | [Flameshot](https://flameshot.org), coloured by the theme |
-| **Terminal** | [kitty](https://sw.kovidgoyal.net/kitty) |
-| **Shell** | plain zsh (no framework), a built-in prompt and syntax highlighting: no alias plugins, autosuggestions or fuzzy history |
-| **Editor** | [neovim](https://neovim.io), no config and no plugins |
-| **Files** | [yazi](https://github.com/sxyazi/yazi) |
-| **Notes** | [tsuzuri](https://github.com/jaisuriya-11/tsuzuri) |
-| **TUIs** | btop, wiremix, bluetui, nmtui |
-| **Colours** | five themes, switched as a whole with `Super+t`: Kanagawa Dragon, Gruvbox Dark, Ayu Dark, Solarized Osaka, OLED Minimal (pure black) |
-| **Fonts** | Inter (interface), JetBrains Mono Nerd Font (monospace) |
-| **GTK / icons** | adw-gtk3 recoloured to the palette, Papirus-Dark with folders in the theme's accent |
-| **Background** | none: the root window stays black |
+- **WM:** [i3](https://i3wm.org) + [autotiling](https://github.com/nwg-piotr/autotiling)
+- **Bar:** i3bar + [i3blocks](https://github.com/vivien/i3blocks)
+- **Compositor:** [picom](https://github.com/yshui/picom), only dims unfocused windows
+- **Launcher:** [rofi](https://github.com/davatorium/rofi) + clipmenu
+- **Notifications:** [dunst](https://dunst-project.org)
+- **Terminal:** [kitty](https://sw.kovidgoyal.net/kitty)
+- **Shell:** plain zsh
+- **Editor:** [neovim](https://neovim.io), no config
+- **Files:** [yazi](https://github.com/sxyazi/yazi)
+- **Notes:** [tsuzuri](https://github.com/jaisuriya-11/tsuzuri)
+- **Fonts:** Inter, JetBrains Mono Nerd Font
+- **Themes:** Kanagawa Dragon, Gruvbox Dark, Ayu Dark, Solarized Osaka, OLED Minimal
 
 ## Install
 
-**1. Packages** (Arch):
-
 ```sh
-sudo pacman -S i3-wm i3blocks autotiling picom rofi clipmenu dunst \
-  i3lock xss-lock polkit-gnome xdg-desktop-portal-gtk kitty zsh \
-  zsh-syntax-highlighting neovim yazi \
-  zathura zathura-pdf-mupdf btop fzf fd ripgrep bat \
-  eza glow wiremix bluetui \
-  brightnessctl playerctl flameshot xclip xorg-xrandr xorg-xinput xorg-xset \
-  xorg-setxkbmap adw-gtk-theme papirus-icon-theme inter-font \
-  ttf-jetbrains-mono-nerd noto-fonts noto-fonts-emoji power-profiles-daemon rtkit \
-  pipewire pipewire-pulse wireplumber networkmanager bluez gnome-keyring \
-  libnotify ly zram-generator stow git
+sudo pacman -S i3-wm i3blocks autotiling picom rofi clipmenu dunst i3lock \
+  xss-lock polkit-gnome xdg-desktop-portal-gtk kitty zsh zsh-syntax-highlighting \
+  neovim yazi zathura zathura-pdf-mupdf btop fzf fd ripgrep bat eza glow \
+  wiremix bluetui brightnessctl playerctl flameshot xclip xorg-xrandr \
+  xorg-xinput xorg-xset xorg-setxkbmap adw-gtk-theme papirus-icon-theme \
+  inter-font ttf-jetbrains-mono-nerd noto-fonts noto-fonts-emoji \
+  power-profiles-daemon rtkit pipewire pipewire-pulse wireplumber \
+  networkmanager bluez gnome-keyring libnotify ly zram-generator stow git
 yay -S xbanish tsuzuri-bin
-```
 
-ThinkPad only (`hosts/thinkpad`, `system/thinkpad`): the amdgpu Xorg driver,
-which TearFree needs, and the DisplayLink dock driver:
-
-```sh
-sudo pacman -S xf86-video-amdgpu
-yay -S displaylink
-```
-
-**2. Deploy** with GNU Stow:
-
-```sh
 git clone https://github.com/kenjiknk/dotfiles ~/dotfiles
-~/dotfiles/install            # stows common/, then hosts/$(uname -n)/ if it exists
-~/dotfiles/install --system   # copies system/ into /etc (sudo; shows each diff first)
-sudo systemctl daemon-reload && sudo systemctl start systemd-zram-setup@zram0
+~/dotfiles/install            # stow common/ and hosts/$(uname -n)/ into $HOME
+~/dotfiles/install --system   # copy system/ into /etc (zram, Xorg)
 chsh -s /usr/bin/zsh
-```
-
-`install` passes extra arguments to stow: `./install -n -v` shows what would
-change without touching anything, `./install -D` removes every link.
-
-Enable the display manager (`sudo systemctl enable ly@tty2.service`), log out
-and pick **i3**.
-
-**3. Once per machine**, the SSH agent (gcr, part of gnome-keyring), which
-`~/.config/shell/env` points `SSH_AUTH_SOCK` at:
-
-```sh
+sudo systemctl enable ly@tty2.service
 systemctl --user enable --now gcr-ssh-agent.socket
 ```
 
-**4. Optional, once per machine:** `~/Scripts/zen-chrome` themes Zen Browser;
-`flatpak install flathub org.gtk.Gtk3theme.adw-gtk3-dark` themes Flatpak apps.
+ThinkPad only: `xf86-video-amdgpu` and `displaylink` (AUR).
 
 ## Keybindings
-
-`Super+Shift+p` lists every binding, read live from the i3 config:
-
-![the keybinding list in rofi](assets/keybinds.png)
-
-The main ones:
 
 | Key | Action |
 |---|---|
 | `Super+Enter` | terminal |
-| `Super+d` | launch app |
+| `Super+d` | launcher |
 | `Super+Shift+q` | close window |
 | `Super+h/j/k/l` | focus (`+Shift` to move) |
 | `Super+1…0` | workspace (`+Shift` to move the window) |
-| `Super+f` | fullscreen |
-| `Super+Shift+Space` | toggle floating |
-| `Super+r` | resize mode |
-| `Super+Shift+f` | files (yazi) |
-| `Super+Shift+n` | notes (tsuzuri) |
-| `Super+n` | every notification, newest first, with the time it arrived |
+| `Super+Shift+f` | files |
+| `Super+Shift+n` | notes |
+| `Super+n` | notification history |
 | `Super+c` | clipboard history |
-| `Super+Shift+s` / `Print` | screenshot (Flameshot: drag, annotate, `Enter` copies, `Ctrl+s` saves) |
-| `Super+Shift+e` | power menu (lock, suspend, logout, reboot, shutdown) |
-| `Super+Shift+c` | restart i3 in place |
-| `Super+t` | desktop theme |
-| `Super+Shift+i` | next keyboard layout (br / us intl), shown on screen |
-| `Super+y` | yazi cheat sheet (same key closes) |
+| `Super+t` | switch theme |
+| `Super+Shift+s` | screenshot |
+| `Super+Shift+e` | power menu |
+| `Super+Shift+p` | list every binding |
 
-Clicking a bar block opens its TUI: network → nmtui, bt → bluetui, volume →
-wiremix, cpu/mem → btop.
+## Themes
 
-## Structure
-
-Each directory inside `common/` and `hosts/<hostname>/` is a stow package that
-mirrors `$HOME`; `common/` and `hosts/<hostname>/` themselves are not packages.
-
-```
-common/            any machine
-  i3/ i3blocks/ picom/ dunst/ rofi/ kitty/ yazi/ zathura/
-  gtk/ fontconfig/ flatpak/ xdg/
-  theme/           the themes (palettes) and the templates every colour file comes from
-  shell/ zsh/ bash/
-  cheatsheets/     ~/.config/cheatsheets: the yazi sheet (Markdown)
-  scripts/         ~/Scripts: lock, powermenu, volume, brightness, keybinds, ...
-hosts/thinkpad/    this laptop only: keyboard layout, touchpad, TrackPoint, dock
-assets/            the screenshots in this README
-system/common/     /etc files for any machine (zram)
-system/thinkpad/   /etc files for this laptop (Xorg: TearFree, DisplayLink)
-install            stows both layers into $HOME; --system copies system/ into /etc
-.githooks/         pre-commit: Python syntax, i3 -C (enabled by install)
-```
-
-`common/i3` ends with `include ~/.config/i3/local`, which comes from
-`hosts/<hostname>/`; a machine without one simply skips it.
-
-## Colours
-
-Each theme is one file in `common/theme/.config/theme/themes/`: a palette by
-role (backgrounds, text, accent, error, ANSI) and its name. `Super+t`
-(`~/Scripts/theme-switch`) picks one in rofi; also `theme-switch gruvbox-dark`,
-or `theme-switch --list`.
-
-![the theme picker](assets/themes.png)
-
-A switch points `theme.toml` at that file and runs
-`~/Scripts/theme-render`, which rewrites the colour files for i3 and the bar,
-rofi, dunst, kitty, GTK/Qt, zathura, yazi, Zen, Tsuzuri, btop, glow (through an alias, `glow -s`) and fzf
-(`FZF_DEFAULT_OPTS_FILE`), recolours Papirus' folders to the accent
-(`~/Scripts/icon-accent`, a user icon theme `Papirus-Dark-Accent` that needs no
-root), and reloads i3, dunst and kitty. GTK/Qt apps, yazi, zathura, Zen and the
-TUIs change when reopened.
-
-Terminal programs without their own colour file follow the theme through
-kitty's 16 ANSI colours: the prompt, bat (`--theme=ansi`) and man pages
-(`MANPAGER` through bat), eza, nmtui, wiremix, bluetui.
-Not themed: Discord (the official client has no themes; Vesktop would),
-Spotify's own app (needs Spicetify), the lock screen (plain i3lock: black by
-design) and Flatpak apps' icons.
-
-To add a theme, copy a file in `themes/`, change its colours and `[meta]`.
-To change the current one, edit its
-file and run `~/Scripts/theme-render ~/.config/theme/theme.toml`. The
-generated files are tracked, so a fresh clone needs no render step, and it
-starts on the theme last picked. Needs Python 3.11+.
-
-## Notes
-
-- Deploy with `./install`, not by hand: `common/` and `hosts/<hostname>/` hold
-  packages, and stowing either one as a package spreads `~/i3`, `~/zsh`, ...
-  across `$HOME`. It also passes `--no-folding`, which both layers need since
-  they write into the same `~/Scripts`.
-- Programs that save by renaming over a file (e.g.
-  `flatpak override --user`) replace the stow symlink; run `./install` again
-  afterwards.
-- The lock pauses notifications and media while the screen is locked.
-- `system/` holds the few files that live in `/etc`, copied (not linked) by
-  `./install --system`: zram swap for every machine; on the ThinkPad, Xorg's
-  amdgpu driver with TearFree (`10-amdgpu.conf`) and page flipping off for the
-  DisplayLink dock (`20-displaylink.conf`), whose evdi outputs otherwise
-  segfault Xorg's modesetting driver in `msEnableSharedPixmapFlipping`.
-- No secrets are tracked; `.gitignore` blocks keys, shell history and browser
-  profiles.
+`Super+t` switches the whole desktop at once: one palette in
+`common/theme/.config/theme/themes/` is rendered into i3, the bar, rofi, dunst,
+kitty, GTK, btop, yazi, zathura, Zen and more. To add one, copy a theme file and
+change its colours.
 
 ## Credits
 
-Palettes: [kanagawa.nvim](https://github.com/rebelot/kanagawa.nvim) (Tommaso
-Laurenzi, MIT), [gruvbox](https://github.com/morhetz/gruvbox) (Pavel Pertsev),
-[ayu](https://github.com/ayu-theme/ayu-colors) (MIT) and
-[solarized-osaka.nvim](https://github.com/craftzdog/solarized-osaka.nvim)
-(Apache-2.0).
+Palettes from [kanagawa.nvim](https://github.com/rebelot/kanagawa.nvim),
+[gruvbox](https://github.com/morhetz/gruvbox),
+[ayu](https://github.com/ayu-theme/ayu-colors) and
+[solarized-osaka.nvim](https://github.com/craftzdog/solarized-osaka.nvim).
+Originally based on [vyrx-dev/dotfiles](https://github.com/vyrx-dev/dotfiles),
+whose "Symphony" theme the yazi theme derives from.
 
-Originally based on
-[vyrx-dev/dotfiles](https://github.com/vyrx-dev/dotfiles); the yazi theme
-derives from their "Symphony".
-
-No licence: all rights reserved. Check the upstream projects' terms before
-reusing their parts.
+No licence: all rights reserved.
