@@ -109,6 +109,10 @@ bindsym $mod+Shift+c restart
 
 floating_modifier $mod
 
+# Focus moves with the keyboard only; the pointer passing over a window
+# does not take it.
+focus_follows_mouse no
+
 # Focus
 bindsym $mod+$left focus left
 bindsym $mod+$down focus down
