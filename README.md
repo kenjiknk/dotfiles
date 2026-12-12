@@ -1,6 +1,6 @@
 # dotfiles
 
-i3 on X11, one colour theme everywhere (seven to pick from), terminal apps over GUI ones. Arch Linux
+i3 on X11, one colour theme everywhere (five to pick from), terminal apps over GUI ones. Arch Linux
 on a ThinkPad; `common/` should run on any distro with i3 4.22+.
 
 ![screenshot](assets/screenshot.png)
@@ -11,7 +11,7 @@ on a ThinkPad; `common/` should run on any distro with i3 4.22+.
 |---|---|
 | **WM** | [i3](https://i3wm.org) + [autotiling](https://github.com/nwg-piotr/autotiling) |
 | **Bar** | i3bar + [i3blocks](https://github.com/vivien/i3blocks) |
-| **Compositor** | [picom](https://github.com/yshui/picom) — dim, 4 px corners; no animations, fading or blur |
+| **Compositor** | [picom](https://github.com/yshui/picom) — dims unfocused windows; no animations, rounded corners, fading or blur |
 | **Launcher** | [rofi](https://github.com/davatorium/rofi) + clipmenu |
 | **Notifications** | [dunst](https://dunst-project.org) (also the volume/brightness/keyboard-layout OSD) |
 | **Lock** | i3lock on pure black (OLED) + xss-lock |

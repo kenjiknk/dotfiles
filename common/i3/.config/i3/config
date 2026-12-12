@@ -30,7 +30,7 @@ default_floating_border pixel 2
 # Window colours and the bar, generated from ~/.config/theme/theme.toml.
 include ~/.config/i3/colors
 
-# 4 px scale: 8 between windows. Corners (4 px) come from picom.
+# 4 px scale: 8 between windows.
 gaps inner 8
 smart_gaps on
 hide_edge_borders smart
