@@ -12,17 +12,16 @@ on a ThinkPad; `common/` should run on any distro with i3 4.22+.
 | **WM** | [i3](https://i3wm.org) + [autotiling](https://github.com/nwg-piotr/autotiling) |
 | **Bar** | [Quickshell](https://quickshell.org) (QML): one bar per screen with popups, plus the volume/brightness/keyboard-layout OSD |
 | **Compositor** | [picom](https://github.com/yshui/picom) — dim, 4 px corners, short animations, no blur |
-| **Launcher** | [rofi](https://github.com/davatorium/rofi) + rofi-emoji, clipmenu |
+| **Launcher** | [rofi](https://github.com/davatorium/rofi) + clipmenu |
 | **Notifications** | Quickshell: toasts below the bar, history behind the bell |
 | **Lock** | i3lock on pure black (OLED) + xss-lock |
 | **Screenshot** | [Flameshot](https://flameshot.org), coloured by the theme |
 | **Terminal** | [kitty](https://sw.kovidgoyal.net/kitty) |
 | **Shell** | zsh + oh-my-zsh + powerlevel10k, fzf, zoxide |
-| **Editor** | [neovim](https://neovim.io) with [LazyVim](https://www.lazyvim.org), colour scheme following the desktop theme |
-| **Fetch** | [fastfetch](https://github.com/fastfetch-cli/fastfetch) — small Arch logo, Nerd Font keys, ANSI colours from kitty |
+| **Editor** | nano |
 | **Files** | [yazi](https://github.com/sxyazi/yazi) |
 | **Notes** | [tsuzuri](https://github.com/jaisuriya-11/tsuzuri) |
-| **TUIs** | lazygit, lazydocker, btop, wiremix, bluetui, nmtui, spotify-player, dua |
+| **TUIs** | btop, wiremix, bluetui, nmtui |
 | **Colours** | seven themes, switched as a whole with `Super+t`: Kanagawa Dragon, Gruvbox Dark, Nord, Ayu Dark, Solarized Osaka, GitHub Dark, OLED Minimal (pure black) |
 | **Fonts** | Inter (interface), JetBrains Mono Nerd Font (monospace) |
 | **GTK / icons** | adw-gtk3 recoloured to the palette, Papirus-Dark with folders in the theme's accent |
@@ -33,16 +32,16 @@ on a ThinkPad; `common/` should run on any distro with i3 4.22+.
 **1. Packages** (Arch):
 
 ```sh
-sudo pacman -S i3-wm quickshell autotiling picom rofi rofi-emoji clipmenu \
+sudo pacman -S i3-wm quickshell autotiling picom rofi clipmenu \
   i3lock xss-lock polkit-gnome xdg-desktop-portal-gtk kitty zsh \
-  zsh-autosuggestions zsh-syntax-highlighting zsh-completions neovim yazi \
-  zathura zathura-pdf-mupdf fastfetch btop lazygit lazydocker fzf fd ripgrep zoxide bat \
-  eza jq glow tealdeer dua-cli duf wiremix bluetui spotify-player \
+  zsh-autosuggestions zsh-syntax-highlighting zsh-completions yazi \
+  zathura zathura-pdf-mupdf btop fzf fd ripgrep zoxide bat \
+  eza glow duf wiremix bluetui \
   brightnessctl playerctl flameshot xclip xorg-xrandr xorg-xinput xorg-xset feh \
   xorg-setxkbmap adw-gtk-theme papirus-icon-theme inter-font \
   ttf-jetbrains-mono-nerd noto-fonts noto-fonts-emoji power-profiles-daemon rtkit \
   pipewire pipewire-pulse wireplumber networkmanager bluez gnome-keyring \
-  libnotify udiskie ly pkgfile zram-generator shellcheck stow git
+  libnotify udiskie ly pkgfile zram-generator stow git
 yay -S xbanish tsuzuri-bin
 ```
 
@@ -110,13 +109,12 @@ ones:
 | `Super+Shift+f` | files (yazi) |
 | `Super+Shift+n` | notes (tsuzuri) |
 | `Super+c` | clipboard history |
-| `Super+.` | emoji |
 | `Super+Shift+s` / `Print` | screenshot (Flameshot: drag, annotate, `Enter` copies, `Ctrl+s` saves) |
 | `Super+Shift+e` | power menu (lock, suspend, logout, reboot, shutdown) |
 | `Super+Shift+c` | restart i3 in place |
 | `Super+t` | desktop theme |
 | `Super+Shift+i` | next keyboard layout (br / us intl), shown on screen |
-| `Super+y` / `Super+v` | yazi / Neovim cheat sheet (same key closes) |
+| `Super+y` | yazi cheat sheet (same key closes) |
 
 The bar keeps to icons and shows numbers only where they matter: volume,
 battery, and system readings (CPU, memory, temperature, disk) only once one is
@@ -135,11 +133,11 @@ mirrors `$HOME`; `common/` and `hosts/<hostname>/` themselves are not packages.
 
 ```
 common/            any machine
-  i3/ quickshell/ picom/ rofi/ kitty/ nvim/ yazi/ zathura/ fastfetch/
+  i3/ quickshell/ picom/ rofi/ kitty/ yazi/ zathura/
   gtk/ fontconfig/ flatpak/ xdg/
   theme/           the themes (palettes) and the templates every colour file comes from
   shell/ zsh/ bash/
-  cheatsheets/     ~/.config/cheatsheets: yazi and Neovim sheets (Markdown)
+  cheatsheets/     ~/.config/cheatsheets: the yazi sheet (Markdown)
   scripts/         ~/Scripts: lock, powermenu, volume, brightness, keybinds, ...
 hosts/thinkpad/    this laptop only: keyboard layout, touchpad, TrackPoint, dock
 assets/            the screenshot above
@@ -161,23 +159,21 @@ names. `Super+t` (`~/Scripts/theme-switch`) picks one in rofi; also
 
 A switch points `theme.toml` at that file and runs
 `~/Scripts/theme-render`, which rewrites the colour files for i3 and the bar,
-rofi, kitty, GTK/Qt, zathura, yazi, Zen, Neovim, Tsuzuri, btop,
-spotify-player, lazygit, lazydocker, glow (through an alias, `glow -s`) and fzf
+rofi, kitty, GTK/Qt, zathura, yazi, Zen, Tsuzuri, btop, glow (through an alias, `glow -s`) and fzf
 (`FZF_DEFAULT_OPTS_FILE`), recolours Papirus' folders to the accent
 (`~/Scripts/icon-accent`, a user icon theme `Papirus-Dark-Accent` that needs no
-root), and reloads i3 and kitty (Quickshell reloads by itself). It also sets VS Code's theme and runs
-`:ThemeReload` in every open Neovim. GTK/Qt apps, yazi, zathura, Zen and the
+root), and reloads i3 and kitty (Quickshell reloads by itself). It also sets VS Code's theme. GTK/Qt apps, yazi, zathura, Zen and the
 TUIs change when reopened.
 
 Terminal programs without their own colour file follow the theme through
 kitty's 16 ANSI colours: the prompt, bat (`--theme=ansi`) and man pages
-(`MANPAGER` through bat), eza, fastfetch, tealdeer, nmtui, wiremix, bluetui.
+(`MANPAGER` through bat), eza, nmtui, wiremix, bluetui.
 Not themed: Discord (the official client has no themes; Vesktop would),
 Spotify's own app (needs Spicetify), the lock screen (plain i3lock: black by
 design) and Flatpak apps' icons.
 
-To add a theme, copy a file in `themes/`, change its colours and `[meta]`,
-and add its Neovim plugin to `lua/plugins/theme.lua`. To change the current one, edit its
+To add a theme, copy a file in `themes/`, change its colours and `[meta]`.
+To change the current one, edit its
 file and run `~/Scripts/theme-render ~/.config/theme/theme.toml`. The
 generated files are tracked, so a fresh clone needs no render step, and it
 starts on the theme last picked. Needs Python 3.11+.
@@ -192,8 +188,6 @@ code --install-extension teabyii.ayu
 code --install-extension sherloach.solarized-osaka
 code --install-extension GitHub.github-vscode-theme
 ```
-
-Neovim (LazyVim) installs its plugins and the colour schemes on first start, pinned in `lazy-lock.json`.
 
 ## Notes
 
