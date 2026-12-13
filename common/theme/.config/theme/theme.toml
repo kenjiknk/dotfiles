@@ -83,6 +83,16 @@ template = "glow.json"
 output   = "~/.config/theme/glow.json"   # named in ~/.config/glow/glow.yml
 
 [[target]]
+template = "nvim-colors.lua"
+output   = "~/.config/nvim/colors/desktop.lua"   # loaded by ~/.config/nvim/init.lua
+hook     = "pkill -USR1 -x nvim || true"          # running nvims reload it
+
+[[target]]
+template = "vscode.json"
+output   = "~/.config/theme/vscode.json"
+hook     = "~/Scripts/vscode-theme-sync"           # into VS Code's settings.json
+
+[[target]]
 template = "fzf-opts"
 output   = "~/.config/theme/fzf"         # FZF_DEFAULT_OPTS_FILE in ~/.config/shell/env
 

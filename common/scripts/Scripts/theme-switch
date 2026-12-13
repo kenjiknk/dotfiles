@@ -11,8 +11,8 @@ theme.toml lists, and a [meta] with its name and label. Switching:
   1. points theme.toml's `palette =` line at it (tracked in the dotfiles repo,
      so a fresh checkout starts on the theme last picked);
   2. runs theme-render: i3, bar, rofi, dunst, kitty, GTK/Qt, zathura, yazi,
-     Zen, Tsuzuri, btop, glow, fzf and Flameshot; i3, dunst and kitty reload
-     at once.
+     Zen, Tsuzuri, btop, glow, fzf, Flameshot, Neovim and VS Code; i3, dunst,
+     kitty, Neovim and VS Code reload at once.
 
 GTK/Qt apps, yazi, zathura and Zen pick the new colours up when reopened.
 """
