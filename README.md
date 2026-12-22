@@ -35,7 +35,7 @@ sudo pacman -S i3-wm i3blocks autotiling picom rofi clipmenu dunst i3lock \
   inter-font ttf-jetbrains-mono-nerd noto-fonts noto-fonts-emoji \
   power-profiles-daemon rtkit pipewire pipewire-pulse wireplumber \
   networkmanager bluez gnome-keyring libnotify ly zram-generator stow git
-yay -S xbanish tsuzuri-bin
+yay -S xbanish xmousepasteblock tsuzuri-bin
 
 git clone --depth=1 https://github.com/ohmyzsh/ohmyzsh.git ~/.oh-my-zsh
 git clone --depth=1 https://github.com/romkatv/powerlevel10k.git \

@@ -87,6 +87,10 @@ exec --no-startup-id ~/Scripts/clipmenud-watch
 # Hide the pointer while typing and after 8 s idle.
 exec --no-startup-id xbanish -t 8
 
+# No paste on middle click: clears the PRIMARY selection on a middle press, so
+# the button still opens links in a new tab and closes tabs.
+exec --no-startup-id xmousepasteblock
+
 # Spiral tiling. exec_always because a restart drops its IPC connection; the
 # lock keeps a copy that outlives it from doubling up.
 exec_always --no-startup-id flock -n "$XDG_RUNTIME_DIR/autotiling.lock" autotiling
