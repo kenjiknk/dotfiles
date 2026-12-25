@@ -72,6 +72,8 @@ ThinkPad only: `xf86-video-amdgpu` and `displaylink` (AUR).
 
 ## Themes
 
+![The five palettes: Ayu Dark, Gruvbox Dark, Kanagawa Dragon, OLED Minimal and Solarized Osaka](assets/palettes.png)
+
 `Super+t` switches the whole desktop at once: one palette in
 `common/theme/.config/theme/themes/` is rendered into i3, the bar, rofi, dunst,
 kitty, GTK, btop, yazi, zathura, Zen and more. To add one, copy a theme file and
