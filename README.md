@@ -86,4 +86,7 @@ Palettes from [kanagawa.nvim](https://github.com/rebelot/kanagawa.nvim),
 Originally based on [vyrx-dev/dotfiles](https://github.com/vyrx-dev/dotfiles),
 whose "Symphony" theme the yazi theme derives from.
 
-No licence: all rights reserved.
+## License
+
+[GPL-3.0-or-later](LICENSE). The parts that come from vyrx-dev/dotfiles keep their
+[MIT license](LICENSES/MIT-vyrx-dotfiles.txt).
