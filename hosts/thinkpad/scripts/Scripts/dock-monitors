@@ -20,7 +20,7 @@ panel='Lenovo Group Limited 0x403D Unknown'
 screens=(
     'PEB 777K 806020102|1024x768@84.997Hz|1208 430|'
     'LG Electronics LG FULL HD 0x01010101|1920x1080@74.973Hz|2232 118|dock'
-    'AOP 22MH1Q 901123123LAJ|1920x1080@60.0Hz|4152 118|dock'
+    'AOP 22MH1Q 901123123LAJ|1920x1080@144.0Hz|4152 118|dock'
 )
 
 # X shows a DisplayLink (evdi) provider's outputs only once it is attached to
